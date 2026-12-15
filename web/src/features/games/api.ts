@@ -16,6 +16,6 @@ export async function fetchGame(id: string, signal: AbortSignal) {
 }
 
 export async function fetchGamesMeta(signal: AbortSignal) {
-  const { data } = await api.get<{ types: GameType[] }>("/api/games-meta", { signal });
+  const { data } = await api.get<{ types: GameType[]; providers: string[] }>("/api/games-meta", { signal });
   return data;
 }

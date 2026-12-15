@@ -34,6 +34,12 @@ export function GamesPage() {
           selected={search.type ?? ""}
           onSelect={(value) => updateSearch({ type: readOption(value, TYPE_LABELS) })}
         />
+        <SelectFilter
+          label="Provedor"
+          options={(meta.data?.providers ?? []).map((provider) => ({ value: provider, label: provider }))}
+          selected={search.provider ?? ""}
+          onSelect={(value) => updateSearch({ provider: value || undefined })}
+        />
       </div>
       <QueryState query={games} isEmpty={(data) => data.total === 0}>
         {(data) => (

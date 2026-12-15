@@ -2,7 +2,7 @@
 // cada reinício produz os mesmos jogos, então os ids nas URLs continuam valendo.
 const PREFIXES = ["Golden", "Neon", "Lucky", "Cosmic", "Wild", "Royal"];
 const SUFFIXES = ["Tiger", "Diamonds", "Rocket", "Temple", "Fortune", "Wheel"];
-const PROVIDERS = ["Aurora Studios", "Pixel Forge", "Nova Play", "Lumen Games"];
+export const PROVIDERS = ["Aurora Studios", "Pixel Forge", "Nova Play", "Lumen Games"];
 const VOLATILITIES = ["low", "medium", "high"];
 
 export const GAME_TYPES = ["slot", "roulette", "blackjack", "crash"];

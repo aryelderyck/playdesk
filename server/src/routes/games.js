@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { GAME_TYPES, games } from "../data/games.js";
+import { GAME_TYPES, PROVIDERS, games } from "../data/games.js";
 import { HttpError } from "../http/errors.js";
 import { buildList } from "../http/list.js";
 import { simulate } from "../http/simulate.js";
@@ -8,7 +8,7 @@ import { parsePositiveInt } from "../http/validate.js";
 export const gamesRouter = Router();
 
 gamesRouter.get("/games", simulate, (req, res) => {
-  res.json(buildList(games, req.query, { type: GAME_TYPES }));
+  res.json(buildList(games, req.query, { type: GAME_TYPES, provider: PROVIDERS }));
 });
 
 gamesRouter.get("/games/:id", (req, res) => {
@@ -19,5 +19,5 @@ gamesRouter.get("/games/:id", (req, res) => {
 });
 
 gamesRouter.get("/games-meta", (_req, res) => {
-  res.json({ types: GAME_TYPES });
+  res.json({ types: GAME_TYPES, providers: PROVIDERS });
 });
