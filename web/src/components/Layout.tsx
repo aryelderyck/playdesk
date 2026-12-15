@@ -1,5 +1,6 @@
 // A moldura comum: menu, conteúdo da rota atual (Outlet) e rodapé.
 import { Link, Outlet } from "@tanstack/react-router";
+import { ThemeToggle } from "./ThemeToggle";
 
 const LINKS = [
   { to: "/", label: "Jogos" },
@@ -24,6 +25,7 @@ export function Layout() {
             </Link>
           ))}
         </nav>
+        <ThemeToggle />
       </header>
       <main className="flex-1">
         <Outlet />

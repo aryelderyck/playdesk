@@ -4,7 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Painel de operação de uma plataforma de jogos fictícia" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>PlayDesk</title>
+    <script>
+      // Aplica o tema antes de a página ser desenhada, para não piscar em claro.
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem("theme");
+      } catch {
+        // Armazenamento bloqueado pelo navegador: segue o tema do sistema.
+      }
+      const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", savedTheme ? savedTheme === "dark" : prefersDark);
+    </script>
   </head>
   <body>
     <div id="root"></div>
