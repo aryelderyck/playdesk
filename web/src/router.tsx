@@ -4,6 +4,7 @@ import { Layout } from "./components/Layout";
 import { GameDetailPage } from "./features/games/GameDetailPage";
 import { GamesPage } from "./features/games/GamesPage";
 import { validateGamesSearch } from "./features/games/search";
+import { LivePage } from "./features/live/LivePage";
 import { PlayersPage } from "./features/players/PlayersPage";
 import { validatePlayersSearch } from "./features/players/search";
 
@@ -32,8 +33,14 @@ const playersRoute = createRoute({
   component: PlayersPage,
 });
 
+const liveRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/live",
+  component: LivePage,
+});
+
 export const router = createRouter({
-  routeTree: rootRoute.addChildren([gamesRoute, gameDetailRoute, playersRoute]),
+  routeTree: rootRoute.addChildren([gamesRoute, gameDetailRoute, playersRoute, liveRoute]),
 });
 
 // Registra o router para o TypeScript conferir todos os caminhos e parâmetros do app.

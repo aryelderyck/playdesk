@@ -4,6 +4,7 @@ import { Link, Outlet } from "@tanstack/react-router";
 const LINKS = [
   { to: "/", label: "Jogos" },
   { to: "/players", label: "Jogadores" },
+  { to: "/live", label: "Ao vivo" },
 ] as const;
 
 export function Layout() {
