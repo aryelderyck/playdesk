@@ -1,7 +1,10 @@
 // A moldura comum: menu, conteúdo da rota atual (Outlet) e rodapé.
 import { Link, Outlet } from "@tanstack/react-router";
 
-const LINKS = [{ to: "/", label: "Jogos" }] as const;
+const LINKS = [
+  { to: "/", label: "Jogos" },
+  { to: "/players", label: "Jogadores" },
+] as const;
 
 export function Layout() {
   return (
