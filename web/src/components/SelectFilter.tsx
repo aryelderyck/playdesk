@@ -16,7 +16,7 @@ export function SelectFilter({ label, options, selected, onSelect }: SelectFilte
       <option value="">{label}: todos</option>
       {options.map((option) => (
         <option key={option.value} value={option.value}>
-          {option.label}
+          {label}: {option.label}
         </option>
       ))}
     </select>
