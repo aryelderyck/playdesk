@@ -8,7 +8,7 @@ import { parsePositiveInt } from "../http/validate.js";
 export const gamesRouter = Router();
 
 gamesRouter.get("/games", simulate, (req, res) => {
-  res.json(buildList(games, req.query, { field: "type", allowed: GAME_TYPES }));
+  res.json(buildList(games, req.query, { type: GAME_TYPES }));
 });
 
 gamesRouter.get("/games/:id", (req, res) => {

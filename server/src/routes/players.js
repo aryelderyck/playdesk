@@ -9,7 +9,7 @@ export const playersRouter = Router();
 
 playersRouter.get("/players", simulate, (req, res) => {
   const items = players.map(withRisk);
-  res.json(buildList(items, req.query, { field: "risk", allowed: RISK_LEVELS }));
+  res.json(buildList(items, req.query, { risk: RISK_LEVELS }));
 });
 
 // O limite de 1kb impede que alguém envie um corpo enorme.
