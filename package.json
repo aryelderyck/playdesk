@@ -1,0 +1,25 @@
+{
+  "name": "playdesk",
+  "version": "1.0.0",
+  "description": "Operations dashboard for a fictional online gaming platform",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "check": "eslint . && prettier --check . && npm run build --prefix web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

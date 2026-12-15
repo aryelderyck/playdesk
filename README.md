@@ -38,23 +38,23 @@ No Windows, se o PowerShell bloquear o `npm`, use `npm.cmd`.
 
 Os valores padrão já funcionam. Para mudá-los, copie o `.env.example` de cada pasta para `.env`.
 
-| Variável | Pasta | Padrão | Para que serve |
-|---|---|---|---|
-| `PORT` | server | `3001` | Porta da API |
-| `CORS_ORIGINS` | server | `http://localhost:5173` | Sites autorizados, separados por vírgula |
-| `ENABLE_DEV_ROUTES` | server | `false` | Libera a rota que derruba conexões |
-| `VITE_API_URL` | web | `http://localhost:3001` | Endereço da API (vai para o navegador) |
+| Variável            | Pasta  | Padrão                  | Para que serve                           |
+| ------------------- | ------ | ----------------------- | ---------------------------------------- |
+| `PORT`              | server | `3001`                  | Porta da API                             |
+| `CORS_ORIGINS`      | server | `http://localhost:5173` | Sites autorizados, separados por vírgula |
+| `ENABLE_DEV_ROUTES` | server | `false`                 | Libera a rota que derruba conexões       |
+| `VITE_API_URL`      | web    | `http://localhost:3001` | Endereço da API (vai para o navegador)   |
 
 ## Rotas da API
 
-| Rota | Descrição |
-|---|---|
-| `GET /api/games?page&search&type` | Lista de jogos |
-| `GET /api/games/:id` | Um jogo |
-| `GET /api/games-meta` | Tipos de jogo |
-| `GET /api/players?page&search&risk` | Lista de jogadores |
-| `POST /api/players/:id/bonus` | Corpo `{ "amount": 50 }` |
-| `POST /api/dev/kick` | Derruba as conexões em tempo real (só com `ENABLE_DEV_ROUTES=true`) |
+| Rota                                | Descrição                                                           |
+| ----------------------------------- | ------------------------------------------------------------------- |
+| `GET /api/games?page&search&type`   | Lista de jogos                                                      |
+| `GET /api/games/:id`                | Um jogo                                                             |
+| `GET /api/games-meta`               | Tipos de jogo                                                       |
+| `GET /api/players?page&search&risk` | Lista de jogadores                                                  |
+| `POST /api/players/:id/bonus`       | Corpo `{ "amount": 50 }`                                            |
+| `POST /api/dev/kick`                | Derruba as conexões em tempo real (só com `ENABLE_DEV_ROUTES=true`) |
 
 Nas duas listas, `?simulate=slow`, `error` ou `empty` força cada estado. Funciona também na URL do site.
 

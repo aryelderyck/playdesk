@@ -9,7 +9,10 @@ export function PlayerRow({ player }: { player: Player }) {
     <Card className="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h2 className="font-semibold">
-          {player.name} <Badge className={player.risk === "high" ? "text-destructive" : ""}>Risco: {RISK_LABELS[player.risk]}</Badge>
+          {player.name}{" "}
+          <Badge className={player.risk === "high" ? "text-destructive" : ""}>
+            Risco: {RISK_LABELS[player.risk]}
+          </Badge>
         </h2>
         <p className="text-sm text-muted-foreground">
           Dias sem acessar: {player.daysInactive} · Bônus recebido: {formatCurrency(player.bonusTotal)}

@@ -12,7 +12,14 @@ interface ListFiltersProps {
   onSelect: (value: string) => void;
 }
 
-export function ListFilters({ search, onSearch, selectLabel, options, selected, onSelect }: ListFiltersProps) {
+export function ListFilters({
+  search,
+  onSearch,
+  selectLabel,
+  options,
+  selected,
+  onSelect,
+}: ListFiltersProps) {
   return (
     <div className="flex flex-wrap gap-3">
       {/* key: quando a URL muda (botão voltar), o campo é recriado com o valor certo. */}

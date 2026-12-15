@@ -41,7 +41,11 @@ export function PlayersPage() {
                 </li>
               ))}
             </ul>
-            <Pagination page={data.page} totalPages={data.totalPages} onChange={(page) => updateSearch({ page })} />
+            <Pagination
+              page={data.page}
+              totalPages={data.totalPages}
+              onChange={(page) => updateSearch({ page })}
+            />
           </>
         )}
       </QueryState>
