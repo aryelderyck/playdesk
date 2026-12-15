@@ -1,7 +1,8 @@
 import { getRouteApi } from "@tanstack/react-router";
-import { ListFilters } from "../../components/ListFilters";
-import { Pagination } from "../../components/Pagination";
+import { PaginatedList } from "../../components/PaginatedList";
 import { QueryState } from "../../components/QueryState";
+import { SearchForm } from "../../components/SearchForm";
+import { SelectFilter } from "../../components/SelectFilter";
 import { readOption } from "../../lib/searchParams";
 import { PlayerRow } from "./PlayerRow";
 import { usePlayers } from "./queries";
@@ -23,30 +24,24 @@ export function PlayersPage() {
   return (
     <section className="flex flex-col gap-4">
       <h1 className="text-2xl font-bold">Jogadores</h1>
-      <ListFilters
-        search={search.search ?? ""}
-        onSearch={(term) => updateSearch({ search: term })}
-        selectLabel="Risco"
-        options={RISK_OPTIONS}
-        selected={search.risk ?? ""}
-        onSelect={(value) => updateSearch({ risk: readOption(value, RISK_LABELS) })}
-      />
+      <div className="flex flex-wrap gap-3">
+        <SearchForm value={search.search ?? ""} onSearch={(term) => updateSearch({ search: term })} />
+        <SelectFilter
+          label="Risco"
+          options={RISK_OPTIONS}
+          selected={search.risk ?? ""}
+          onSelect={(value) => updateSearch({ risk: readOption(value, RISK_LABELS) })}
+        />
+      </div>
       <QueryState query={players} isEmpty={(data) => data.total === 0}>
         {(data) => (
-          <>
-            <ul className={`flex flex-col gap-3 ${players.isPlaceholderData ? "opacity-60" : ""}`}>
-              {data.items.map((player) => (
-                <li key={player.id}>
-                  <PlayerRow player={player} />
-                </li>
-              ))}
-            </ul>
-            <Pagination
-              page={data.page}
-              totalPages={data.totalPages}
-              onChange={(page) => updateSearch({ page })}
-            />
-          </>
+          <PaginatedList
+            data={data}
+            isStale={players.isPlaceholderData}
+            className="flex flex-col gap-3"
+            renderItem={(player) => <PlayerRow player={player} />}
+            onPageChange={(page) => updateSearch({ page })}
+          />
         )}
       </QueryState>
     </section>

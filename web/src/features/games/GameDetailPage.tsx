@@ -1,10 +1,31 @@
-import { getRouteApi, Link } from "@tanstack/react-router";
+import { getRouteApi, Link, useCanGoBack, useRouter } from "@tanstack/react-router";
 import { QueryState } from "../../components/QueryState";
 import { Card } from "../../components/ui/card";
 import { useGame } from "./queries";
 import { TYPE_LABELS, VOLATILITY_LABELS } from "./types";
 
 const route = getRouteApi("/games/$gameId");
+const BACK_LABEL = "← Voltar para Jogos";
+const BACK_CLASS = "text-primary hover:underline";
+
+// Voltar pelo histórico preserva os filtros. Quem abriu o link direto não tem histórico.
+function BackToGames() {
+  const router = useRouter();
+  const canGoBack = useCanGoBack();
+
+  if (canGoBack) {
+    return (
+      <button type="button" className={BACK_CLASS} onClick={() => router.history.back()}>
+        {BACK_LABEL}
+      </button>
+    );
+  }
+  return (
+    <Link to="/" className={BACK_CLASS}>
+      {BACK_LABEL}
+    </Link>
+  );
+}
 
 export function GameDetailPage() {
   const { gameId } = route.useParams();
@@ -12,9 +33,7 @@ export function GameDetailPage() {
 
   return (
     <section className="flex flex-col items-start gap-4">
-      <Link to="/" className="text-primary hover:underline">
-        ← Voltar para Jogos
-      </Link>
+      <BackToGames />
       <QueryState query={game}>
         {(data) => (
           <Card className="w-full max-w-md">

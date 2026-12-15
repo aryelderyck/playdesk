@@ -1,7 +1,8 @@
 import { getRouteApi } from "@tanstack/react-router";
-import { ListFilters } from "../../components/ListFilters";
-import { Pagination } from "../../components/Pagination";
+import { PaginatedList } from "../../components/PaginatedList";
 import { QueryState } from "../../components/QueryState";
+import { SearchForm } from "../../components/SearchForm";
+import { SelectFilter } from "../../components/SelectFilter";
 import { readOption } from "../../lib/searchParams";
 import { GameCard } from "./GameCard";
 import { useGames, useGamesMeta } from "./queries";
@@ -25,32 +26,24 @@ export function GamesPage() {
   return (
     <section className="flex flex-col gap-4">
       <h1 className="text-2xl font-bold">Jogos</h1>
-      <ListFilters
-        search={search.search ?? ""}
-        onSearch={(term) => updateSearch({ search: term })}
-        selectLabel="Tipo"
-        options={(meta.data?.types ?? []).map((type) => ({ value: type, label: TYPE_LABELS[type] }))}
-        selected={search.type ?? ""}
-        onSelect={(value) => updateSearch({ type: readOption(value, TYPE_LABELS) })}
-      />
+      <div className="flex flex-wrap gap-3">
+        <SearchForm value={search.search ?? ""} onSearch={(term) => updateSearch({ search: term })} />
+        <SelectFilter
+          label="Tipo"
+          options={(meta.data?.types ?? []).map((type) => ({ value: type, label: TYPE_LABELS[type] }))}
+          selected={search.type ?? ""}
+          onSelect={(value) => updateSearch({ type: readOption(value, TYPE_LABELS) })}
+        />
+      </div>
       <QueryState query={games} isEmpty={(data) => data.total === 0}>
         {(data) => (
-          <>
-            <ul
-              className={`grid gap-3 sm:grid-cols-2 lg:grid-cols-4 ${games.isPlaceholderData ? "opacity-60" : ""}`}
-            >
-              {data.items.map((game) => (
-                <li key={game.id}>
-                  <GameCard game={game} />
-                </li>
-              ))}
-            </ul>
-            <Pagination
-              page={data.page}
-              totalPages={data.totalPages}
-              onChange={(page) => updateSearch({ page })}
-            />
-          </>
+          <PaginatedList
+            data={data}
+            isStale={games.isPlaceholderData}
+            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+            renderItem={(game) => <GameCard game={game} />}
+            onPageChange={(page) => updateSearch({ page })}
+          />
         )}
       </QueryState>
     </section>
